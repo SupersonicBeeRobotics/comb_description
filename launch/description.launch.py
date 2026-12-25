@@ -10,7 +10,7 @@ def generate_launch_description():
     use_sim_time = LaunchConfiguration('use_sim_time')
     gz_control_params_file = LaunchConfiguration('gz_control_params_file')
     xacro_file = PathJoinSubstitution(
-        [FindPackageShare('jimmbot_description'), 'urdf', 'jimmbot.xacro']
+        [FindPackageShare('comb_description'), 'urdf', 'comb.xacro']
     )
     robot_description = ParameterValue(
         Command([

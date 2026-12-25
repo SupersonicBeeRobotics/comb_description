@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<robot name="jimmbot_inertias" xmlns:xacro="http://ros.org/wiki/xacro">
+<robot name="comb_inertias" xmlns:xacro="http://ros.org/wiki/xacro">
   <xacro:macro name="chassis_inertial" params="mass">
     <inertial>
       <mass value="${mass}"/>

@@ -1,30 +1,30 @@
 <?xml version="1.0" ?>
-<robot name="jimmbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+<robot name="comb_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-<xacro:include filename="jimmbot_inertias.xacro" />
-<xacro:include filename="jimmbot.gazebo.xacro" />
+<xacro:include filename="comb_inertias.xacro" />
+<xacro:include filename="comb.gazebo.xacro" />
 
-<material name="jimmbot_chassis_gray">
+<material name="comb_chassis_gray">
   <color rgba="0.20 0.23 0.26 1.0"/>
 </material>
 
-<material name="jimmbot_sensor_black">
+<material name="comb_sensor_black">
   <color rgba="0.08 0.09 0.10 1.0"/>
 </material>
 
-<material name="jimmbot_metal">
+<material name="comb_metal">
   <color rgba="0.58 0.61 0.66 1.0"/>
 </material>
 
-<material name="jimmbot_trim_orange">
+<material name="comb_trim_orange">
   <color rgba="0.86 0.42 0.18 1.0"/>
 </material>
 
-<material name="jimmbot_rubber">
+<material name="comb_rubber">
   <color rgba="0.11 0.11 0.12 1.0"/>
 </material>
 
-<material name="jimmbot_sensor_light">
+<material name="comb_sensor_light">
   <color rgba="0.74 0.76 0.79 1.0"/>
 </material>
 
@@ -42,14 +42,14 @@
   <visual>
     <origin rpy="0 0 0" xyz="0 0 0"/>
     <geometry>
-      <mesh filename="package://jimmbot_description/meshes/chassis/chassis.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="package://comb_description/meshes/chassis/chassis.stl" scale="0.001 0.001 0.001"/>
     </geometry>
-    <material name="jimmbot_chassis_gray"/>
+    <material name="comb_chassis_gray"/>
   </visual>
   <collision>
     <origin rpy="0 0 0" xyz="0 0 0"/>
     <geometry>
-      <mesh filename="package://jimmbot_description/meshes/chassis/chassis.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="package://comb_description/meshes/chassis/chassis.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
   <xacro:chassis_inertial mass="40.0"/>
@@ -65,7 +65,7 @@
       <geometry>
         <box size="0.037 0.052 0.035" />
       </geometry>
-      <material name="jimmbot_sensor_black"/>
+      <material name="comb_sensor_black"/>
     </visual>
     <!-- IMU is inside chassis, no need for collision, chassis collision will handle all inside the chassis -->
     <!-- <collision>
@@ -92,13 +92,13 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/gps/linx_gps.dae" />
+        <mesh filename="package://comb_description/meshes/gps/linx_gps.dae" />
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/gps/linx_gps.dae" />
+        <mesh filename="package://comb_description/meshes/gps/linx_gps.dae" />
       </geometry>
     </collision>
     <!-- <xacro:gps_inertial mass="0.58"/> -->
@@ -120,13 +120,13 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/wifi_antenna/wifi_antenna.dae" />
+        <mesh filename="package://comb_description/meshes/wifi_antenna/wifi_antenna.dae" />
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/wifi_antenna/wifi_antenna.dae" />
+        <mesh filename="package://comb_description/meshes/wifi_antenna/wifi_antenna.dae" />
       </geometry>
     </collision>
     <!-- <xacro:wifi_antenna_inertial mass="0.58"/> -->
@@ -148,13 +148,13 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/ydlidar/ydlidar.dae" />
+        <mesh filename="package://comb_description/meshes/ydlidar/ydlidar.dae" />
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/ydlidar/ydlidar.dae" />
+        <mesh filename="package://comb_description/meshes/ydlidar/ydlidar.dae" />
       </geometry>
     </collision>
     <xacro:lidar_inertial_base mass="0.15717"/>
@@ -185,14 +185,14 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/ydlidar/ydlidar_mount.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://comb_description/meshes/ydlidar/ydlidar_mount.stl" scale="0.001 0.001 0.001"/>
       </geometry>
-      <material name="jimmbot_metal"/>
+      <material name="comb_metal"/>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/ydlidar/ydlidar_mount.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://comb_description/meshes/ydlidar/ydlidar_mount.stl" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
     <xacro:lidar_mount_inertial mass="0.377"/>
@@ -213,13 +213,13 @@
     <visual>
       <origin rpy="0 0 1.5708" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/kinect/kinect.dae" />
+        <mesh filename="package://comb_description/meshes/kinect/kinect.dae" />
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/kinect/kinect.dae"/>
+        <mesh filename="package://comb_description/meshes/kinect/kinect.dae"/>
       </geometry>
     </collision>
     <xacro:differential_inertial mass="0.5"/>
@@ -252,13 +252,13 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/boggie/boggie.dae" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://comb_description/meshes/boggie/boggie.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/boggie/boggie.dae" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://comb_description/meshes/boggie/boggie.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
     <xacro:boggie_inertial mass="6.0"/>
@@ -294,14 +294,14 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/differential/differential.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://comb_description/meshes/differential/differential.stl" scale="0.001 0.001 0.001"/>
       </geometry>
-      <material name="jimmbot_metal"/>
+      <material name="comb_metal"/>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/differential/differential.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://comb_description/meshes/differential/differential.stl" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
     <xacro:differential_inertial mass="0.8"/>
@@ -340,14 +340,14 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/differential/differential_rod.stl" scale="0.01 0.01 0.01"/>
+        <mesh filename="package://comb_description/meshes/differential/differential_rod.stl" scale="0.01 0.01 0.01"/>
       </geometry>
-      <material name="jimmbot_metal"/>
+      <material name="comb_metal"/>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/differential/differential_rod.stl" scale="0.01 0.01 0.01"/>
+        <mesh filename="package://comb_description/meshes/differential/differential_rod.stl" scale="0.01 0.01 0.01"/>
       </geometry>
     </collision>
     <xacro:differential_rod_inertial mass="0.4"/>
@@ -377,13 +377,13 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/wheel/wheel_axis.dae" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://comb_description/meshes/wheel/wheel_axis.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://jimmbot_description/meshes/wheel/wheel_axis.dae" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://comb_description/meshes/wheel/wheel_axis.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
     <xacro:wheel_axis_inertial mass="0.039"/>
@@ -393,7 +393,7 @@
       <visual>
         <origin rpy="0 0 0" xyz="0 0 0"/>
         <geometry>
-          <mesh filename="package://jimmbot_description/meshes/wheel/wheel.dae" scale="0.001 0.001 0.001"/>
+          <mesh filename="package://comb_description/meshes/wheel/wheel.dae" scale="0.001 0.001 0.001"/>
         </geometry>
       </visual>
       <collision>
@@ -425,7 +425,7 @@
 <xacro:wheel side="back" boggie="right" across="-1" reflect="1" rotation="-1"/>
 <!-- end wheels -->
 
-<ros2_control name="jimmbot_system" type="system">
+<ros2_control name="comb_system" type="system">
   <hardware>
     <plugin>gz_ros2_control/GazeboSimSystem</plugin>
   </hardware>

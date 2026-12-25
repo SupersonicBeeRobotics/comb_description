@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.8)
 
 set(CMAKE_SUPPRESS_DEVELOPER_WARNINGS 1 CACHE INTERNAL "Suppress CMake developer warnings")
 
-project(jimmbot_description)
+project(comb_description)
 
 set(CMAKE_POLICY_DEFAULT_CMP0009 NEW)
 

@@ -1,3 +1,3 @@
-# jimmbot_description
-@todo Add a proper readme for the robot description package.
-@todo In progress. will change with the updation of other packages for the robot.
+# Comb Rover V1 description
+
+The installed urdf/comb.xacro describes the chassis, four wheels, sensors and Gazebo control interfaces. Supply the absolute path to the V1 gz_control.yaml with the gz_control_params_file Xacro argument when spawning the model.
