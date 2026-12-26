@@ -2,7 +2,8 @@
 <robot name="comb_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
 <xacro:include filename="comb_inertias.xacro" />
-<xacro:include filename="comb.gazebo.xacro" />
+<!-- Which ros2_control plugin drives the joints: mock, Gazebo or the real hardware. -->
+<xacro:arg name="hardware_plugin" default="mock_components/GenericSystem" />
 
 <material name="comb_chassis_gray">
   <color rgba="0.20 0.23 0.26 1.0"/>
@@ -434,7 +435,11 @@
 
 <ros2_control name="comb_system" type="system">
   <hardware>
-    <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    <plugin>$(arg hardware_plugin)</plugin>
+    <xacro:property name="hardware_plugin" value="$(arg hardware_plugin)" />
+    <xacro:if value="${hardware_plugin == 'mock_components/GenericSystem'}">
+      <param name="calculate_dynamics">true</param>
+    </xacro:if>
   </hardware>
 
   <joint name="chassis_to_kinect_front">

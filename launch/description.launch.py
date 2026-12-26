@@ -1,50 +1,34 @@
+"""Publish robot_description from this package or from a wrapper xacro (e.g. simulation)."""
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-    use_sim_time = LaunchConfiguration('use_sim_time')
-    gz_control_params_file = LaunchConfiguration('gz_control_params_file')
-    xacro_file = PathJoinSubstitution(
-        [FindPackageShare('comb_description'), 'urdf', 'comb.xacro']
-    )
+    own_xacro = PathJoinSubstitution([FindPackageShare('comb_description'), 'urdf', 'comb.xacro'])
+    xacro_file = LaunchConfiguration('xacro_file')
     robot_description = ParameterValue(
         Command([
-            FindExecutable(name='xacro'),
-            ' ',
-            xacro_file,
-            ' ',
-            'gz_control_params_file:=',
-            gz_control_params_file,
+            'xacro ', xacro_file,
+            ' hardware_plugin:=', LaunchConfiguration('hardware_plugin'),
+            ' description_xacro:=', own_xacro,
         ]),
         value_type=str,
     )
-
     return LaunchDescription([
-        DeclareLaunchArgument(
-            'use_sim_time',
-            default_value='false',
-            description='Use simulation clock if true.',
-        ),
-        DeclareLaunchArgument(
-            'gz_control_params_file',
-            default_value='gz_control.yaml',
-            description='Absolute path to gz_control controller parameters YAML.',
-        ),
+        DeclareLaunchArgument('xacro_file', default_value=own_xacro,
+                              description='Top-level xacro; a wrapper may include description_xacro'),
+        DeclareLaunchArgument('hardware_plugin', default_value='mock_components/GenericSystem'),
+        DeclareLaunchArgument('use_sim_time', default_value='false'),
         Node(
             package='robot_state_publisher',
             executable='robot_state_publisher',
-            name='robot_state_publisher',
-            output='screen',
-            parameters=[
-                {
-                    'robot_description': robot_description,
-                    'use_sim_time': use_sim_time,
-                }
-            ],
+            parameters=[{
+                'robot_description': robot_description,
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
+            }],
         ),
     ])

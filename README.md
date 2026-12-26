@@ -13,4 +13,4 @@ ros2 launch comb_description description.launch.py
 - **urdf/comb.xacro**: The robot model: chassis, four wheels, sensors and control interfaces
 - **meshes/**: Visual and collision meshes
 
-> Note: When spawning in Gazebo, pass the absolute path of `gz_control.yaml` with the `gz_control_params_file` xacro argument. The `comb_simulation` launch files do this.
+> Note: The model has no simulator parts. `comb_simulation` adds the Gazebo sensors and wheel contact, and `hardware_plugin` selects what drives the joints (simulated by ros2_control mock hardware by default).
