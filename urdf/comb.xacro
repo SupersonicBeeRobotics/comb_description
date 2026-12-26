@@ -37,19 +37,20 @@
 </joint>
 <!-- end dummy base_link -->
 
+<!-- Collision shapes are primitives sized from the meshes; the CAD meshes are far too dense for physics. -->
 <!-- chassis -->
 <link name="chassis">
   <visual>
     <origin rpy="0 0 0" xyz="0 0 0"/>
     <geometry>
-      <mesh filename="package://comb_description/meshes/chassis/chassis.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="package://comb_description/meshes/chassis/chassis_low.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="comb_chassis_gray"/>
   </visual>
   <collision>
-    <origin rpy="0 0 0" xyz="0 0 0"/>
+    <origin rpy="0 0 0" xyz="0 0 0.021"/>
     <geometry>
-      <mesh filename="package://comb_description/meshes/chassis/chassis.stl" scale="0.001 0.001 0.001"/>
+      <box size="0.513 0.351 0.224"/>
     </geometry>
   </collision>
   <xacro:chassis_inertial mass="40.0"/>
@@ -96,9 +97,9 @@
       </geometry>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin rpy="0 0 0" xyz="0.00625 0.0065 0"/>
       <geometry>
-        <mesh filename="package://comb_description/meshes/gps/linx_gps.dae" />
+        <box size="0.0575 0.013 0.0364"/>
       </geometry>
     </collision>
     <!-- <xacro:gps_inertial mass="0.58"/> -->
@@ -124,9 +125,9 @@
       </geometry>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin rpy="0 0 0" xyz="0.08775 -0.01675 0"/>
       <geometry>
-        <mesh filename="package://comb_description/meshes/wifi_antenna/wifi_antenna.dae" />
+        <box size="0.1755 0.0465 0.013"/>
       </geometry>
     </collision>
     <!-- <xacro:wifi_antenna_inertial mass="0.58"/> -->
@@ -148,13 +149,13 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://comb_description/meshes/ydlidar/ydlidar.dae" />
+        <mesh filename="package://comb_description/meshes/ydlidar/ydlidar_low.dae" />
       </geometry>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin rpy="0 0 0" xyz="0 0 0.021"/>
       <geometry>
-        <mesh filename="package://comb_description/meshes/ydlidar/ydlidar.dae" />
+        <cylinder radius="0.038" length="0.042"/>
       </geometry>
     </collision>
     <xacro:lidar_inertial_base mass="0.15717"/>
@@ -190,9 +191,9 @@
       <material name="comb_metal"/>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin rpy="0 0 0" xyz="0 0 0.028"/>
       <geometry>
-        <mesh filename="package://comb_description/meshes/ydlidar/ydlidar_mount.stl" scale="0.001 0.001 0.001"/>
+        <cylinder radius="0.05" length="0.066"/>
       </geometry>
     </collision>
     <xacro:lidar_mount_inertial mass="0.377"/>
@@ -219,7 +220,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://comb_description/meshes/kinect/kinect.dae"/>
+        <box size="0.073 0.279 0.07"/>
       </geometry>
     </collision>
     <xacro:differential_inertial mass="0.5"/>
@@ -252,13 +253,19 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://comb_description/meshes/boggie/boggie.dae" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://comb_description/meshes/boggie/boggie_low.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin rpy="0 0 0" xyz="0 0 0.0095"/>
       <geometry>
-        <mesh filename="package://comb_description/meshes/boggie/boggie.dae" scale="0.001 0.001 0.001"/>
+        <box size="0.05 0.56 0.061"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.02 0 0.1375"/>
+      <geometry>
+        <box size="0.052 0.08 0.195"/>
       </geometry>
     </collision>
     <xacro:boggie_inertial mass="6.0"/>
@@ -299,9 +306,9 @@
       <material name="comb_metal"/>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin rpy="0 0 0" xyz="0 0 -0.0025"/>
       <geometry>
-        <mesh filename="package://comb_description/meshes/differential/differential.stl" scale="0.001 0.001 0.001"/>
+        <box size="0.26 0.02 0.065"/>
       </geometry>
     </collision>
     <xacro:differential_inertial mass="0.8"/>
@@ -347,7 +354,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://comb_description/meshes/differential/differential_rod.stl" scale="0.01 0.01 0.01"/>
+        <box size="0.188 0.025 0.01"/>
       </geometry>
     </collision>
     <xacro:differential_rod_inertial mass="0.4"/>
@@ -381,9 +388,9 @@
       </geometry>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin rpy="0 0 0" xyz="0.004 0 0"/>
       <geometry>
-        <mesh filename="package://comb_description/meshes/wheel/wheel_axis.dae" scale="0.001 0.001 0.001"/>
+        <box size="0.11 0.016 0.016"/>
       </geometry>
     </collision>
     <xacro:wheel_axis_inertial mass="0.039"/>
@@ -393,7 +400,7 @@
       <visual>
         <origin rpy="0 0 0" xyz="0 0 0"/>
         <geometry>
-          <mesh filename="package://comb_description/meshes/wheel/wheel.dae" scale="0.001 0.001 0.001"/>
+          <mesh filename="package://comb_description/meshes/wheel/wheel_low.dae" scale="0.001 0.001 0.001"/>
         </geometry>
       </visual>
       <collision>
