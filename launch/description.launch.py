@@ -14,6 +14,7 @@ def generate_launch_description():
         Command([
             'xacro ', xacro_file,
             ' hardware_plugin:=', LaunchConfiguration('hardware_plugin'),
+            ' can_interface:=', LaunchConfiguration('can_interface'),
             ' description_xacro:=', own_xacro,
         ]),
         value_type=str,
@@ -22,6 +23,8 @@ def generate_launch_description():
         DeclareLaunchArgument('xacro_file', default_value=own_xacro,
                               description='Top-level xacro; a wrapper may include description_xacro'),
         DeclareLaunchArgument('hardware_plugin', default_value='mock_components/GenericSystem'),
+        DeclareLaunchArgument('can_interface', default_value='can0',
+                              description='CAN interface of the IO board'),
         DeclareLaunchArgument('use_sim_time', default_value='false'),
         Node(
             package='robot_state_publisher',
